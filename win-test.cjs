@@ -15,7 +15,10 @@ async function run(){
  const go=async url=>{await ui.fill('form input',url);await ui.press('form input','Enter');await wait(1500)}
  const shot=async n=>fs.writeFileSync('evidence/'+n+'.png',await app.evaluate(async({BrowserWindow})=>(await BrowserWindow.getAllWindows()[0].capturePage()).toPNG()))
  const mem=async()=>log('MiB summed working sets',await app.evaluate(({app})=>Math.round(app.getAppMetrics().reduce((n,x)=>n+x.memory.workingSetSize,0)/1024)))
- const loaded=async()=>{for(let i=0;i<25;i++){if((await active())?.url==='https://example.org/'&&await js('document.body?.innerText.includes("Example Domain")'))return;await wait(500)}throw Error('HTTPS load failed')}
+ const loaded=async()=>{
+ log('View',JSON.stringify(await state()),await ui.innerText('#note'))
+ if(await active())log('page',await js("document.title+' '+document.body?.innerText.slice(0,140)"))
+ for(let i=0;i<25;i++){if((await active())?.url==='https://example.org/'&&await js('document.body?.innerText.includes("Example Domain")'))return;await wait(500)}await shot('error');log('Error screen',JSON.stringify(await state()),await ui.innerText('#note'));throw Error('HTTPS load failed')}
  await ui.waitForSelector('#search');log('Launch',await ui.title());await shot('home')
  await go('http://example.org');assert.equal((await state()).length,0);log('PASS HTTP rejected')
  await go('example.org');await loaded();log('PASS live HTTPS');await mem()
