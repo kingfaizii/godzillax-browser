@@ -1,0 +1,30 @@
+name: Test Windows alpha
+on:
+  push:
+    branches: [test/windows-alpha1]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published package and run on Windows
+        run: |
+          mkdir evidence
+          (Get-CimInstance Win32_OperatingSystem).Caption | Tee-Object evidence/os.txt
+          curl.exe -fLsS https://github.com/kingfaizii/godzillax-browser/releases/download/alpha-1/GodzillaX-Windows.zip -o win.zip
+          if ((Get-FileHash win.zip).Hash -ne ((Get-Content SHA256SUMS)[0].Split(' ')[0])) { throw "Hash mismatch" }
+          tar -xf win.zip
+          npm install --ignore-scripts --no-save playwright-core@1.56.1
+          node win-test.cjs
+      - if: always()
+        run: |
+          Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000,1001,1002;StartTime=(Get-Date).AddMinutes(-10)} -ErrorAction SilentlyContinue | Where-Object Message -match 'GodzillaX.exe' | Out-File evidence/crash.txt
+          if ((Get-Item evidence/crash.txt).Length -gt 0) { throw "App error" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test
+          path: evidence
