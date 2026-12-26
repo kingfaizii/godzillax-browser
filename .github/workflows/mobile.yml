@@ -1,0 +1,28 @@
+name: Android smoke test
+on:
+  push:
+    branches: [test/android-alpha1]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo setfacl -m u:$USER:rw /dev/kvm || sudo chmod 666 /dev/kvm
+          mkdir evidence
+          grep GodzillaX.apk SHA256SUMS | (cd website && sha256sum -c -)
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: python3 Android/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence
+          path: evidence
