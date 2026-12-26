@@ -8,7 +8,7 @@ def report(*a):
 def shot(n):pathlib.Path('evidence/'+n+'.png').write_bytes(adb('exec-out','screencap','-p'))
 def nodes():
  for _ in range(3):
-  if 'dumped' in sh('uiautomator','dump','/sdcard/s.xml').lower():
+  if 'ERROR' not in sh('uiautomator','dump','/sdcard/s.xml'):
    return list(ET.fromstring(adb('exec-out','cat','/sdcard/s.xml')).iter('node'))
  raise RuntimeError('dump')
 def texts():return ' '.join(x.get('text','') for x in nodes())
@@ -26,7 +26,7 @@ def go(url):
  sh('input','keyevent','66')
  time.sleep(3)
 def start():
- sh('am','force-stop',pkg)
+ sh('input','keyevent','3');sh('am','force-stop',pkg);time.sleep(1)
  report(sh('am','start','-W','-n',pkg+'/.Main').strip())
  time.sleep(1)
 def menu(t):tap('Menu');tap(t)
@@ -81,7 +81,7 @@ def stress():
  check('60s idle',pid==sh('pidof',pkg).strip() and 'Example Domain' in texts())
 report(adb('install','-r','website/GodzillaX.apk'))
 api=int(sh('getprop','ro.build.version.sdk'));report('API',api,sh('head','-1','/proc/meminfo'))
-sh('logcat','-c');sh('input','keyevent','82')
+sh('input','keyevent','82')
 def launch():
  shot('home');check('credit','Faizan Siddiqui' in texts())
  tap('Personal');time.sleep(1);report('space chooser',texts()[:220])

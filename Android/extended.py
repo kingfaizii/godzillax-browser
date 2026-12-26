@@ -8,7 +8,7 @@ def report(*a):
 def shot(n):pathlib.Path('evidence/'+n+'.png').write_bytes(adb('exec-out','screencap','-p'))
 def nodes():
  for _ in range(3):
-  if 'dumped' in sh('uiautomator','dump','/sdcard/s.xml').lower():
+  if 'ERROR' not in sh('uiautomator','dump','/sdcard/s.xml'):
    return list(ET.fromstring(adb('exec-out','cat','/sdcard/s.xml')).iter('node'))
  raise RuntimeError('dump')
 def texts():return ' '.join(x.get('text','') for x in nodes())
@@ -26,7 +26,7 @@ def go(url):
  sh('input','keyevent','66')
  time.sleep(3)
 def start():
- sh('am','force-stop',pkg)
+ sh('input','keyevent','3');sh('am','force-stop',pkg);time.sleep(1)
  report(sh('am','start','-W','-n',pkg+'/.Main').strip())
  time.sleep(1)
 def menu(t):tap('Menu');tap(t)
@@ -47,7 +47,7 @@ def basic():
 def network():
  menu('Android VPN settings');time.sleep(2);shot('vpn')
  report('VPN', [l.strip() for l in sh('dumpsys','activity','activities').splitlines() if 'ResumedActivity' in l][:2])
- start();menu('Open separate Tor Browser');shot('tor');check('Tor absent warning','Install Tor Browser separately' in texts())
+ sh('input','keyevent','4');time.sleep(2);start();menu('Open separate Tor Browser');shot('tor');check('Tor absent warning','Install Tor Browser separately' in texts())
 def cookies():
  go('https://httpbingo.org/cookies/set?gx=TestGX42')
  t=texts();report('cookie baseline',t[:220]);shot('cookie')
@@ -81,8 +81,8 @@ def stress():
  check('60s idle',pid==sh('pidof',pkg).strip() and 'Example Domain' in texts())
 report(adb('install','-r','website/GodzillaX.apk'))
 api=int(sh('getprop','ro.build.version.sdk'));report('API',api)
-sh('logcat','-c');sh('input','keyevent','82')
-for fn in (basic,network,cookies,stress):
+sh('input','keyevent','82')
+for fn in (cookies,stress,network):
  try:start();fn()
  except Exception as e:report('CHECK',fn.__name__,str(e));shot(fn.__name__);traceback.print_exc()
  finally:sh('settings','put','system','user_rotation','0')

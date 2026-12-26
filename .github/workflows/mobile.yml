@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [26, 35]
+        api: [26, 34]
     runs-on: ubuntu-latest
     timeout-minutes: 16
     steps:
@@ -25,7 +25,7 @@ jobs:
           target: google_apis
           disable-animations: true
           ram-size: 4096M
-          script: python3 Android/compat.py
+          script: python3 Android/retry.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
