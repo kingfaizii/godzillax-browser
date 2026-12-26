@@ -18,7 +18,7 @@ async function run(){
  const loaded=async()=>{
  log('View',JSON.stringify(await state()),await ui.innerText('#note'))
  if(await active())log('page',await js("document.title+' '+document.body?.innerText.slice(0,140)"))
- for(let i=0;i<25;i++){if((await active())?.url==='https://example.org/'&&await js('document.body?.innerText.includes("Example Domain")'))return;await wait(500)}await shot('error');log('Error screen',JSON.stringify(await state()),await ui.innerText('#note'));throw Error('HTTPS load failed')}
+ for(let i=0;i<25;i++){if((await active())?.url==='https://example.org/'&&await js('document.title==="Example Domain" && document.body?.innerText.includes("documentation")'))return;await wait(500)}await shot('error');log('Error screen',JSON.stringify(await state()),await ui.innerText('#note'));throw Error('HTTPS load failed')}
  await ui.waitForSelector('#search');log('Launch',await ui.title());await shot('home')
  await go('http://example.org');assert.equal((await state()).length,0);log('PASS HTTP rejected')
  await go('example.org');await loaded();log('PASS live HTTPS');await mem()
