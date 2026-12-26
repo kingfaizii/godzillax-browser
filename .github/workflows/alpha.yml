@@ -1,0 +1,31 @@
+name: Publish alpha
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/alpha.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          node --test GodzillaX/rules.test.js
+          grep 'website/GodzillaX.apk' SHA256SUMS | sha256sum -c -
+          curl -fsSL https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
+          echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c -
+          mkdir -p out/GodzillaX/resources/app
+          unzip -q electron.zip -d out/GodzillaX -x resources/default_app.asar
+          mv out/GodzillaX/electron.exe out/GodzillaX/GodzillaX.exe
+          cp GodzillaX/*.{js,html,json} out/GodzillaX/resources/app/
+          cp GodzillaX/README.txt out/GodzillaX/
+          cp website/GodzillaX.apk out/
+          cd out
+          zip -1qr GodzillaX-Windows.zip GodzillaX
+          sha256sum GodzillaX-Windows.zip GodzillaX.apk > SHA256SUMS
+          gh release create alpha-1 GodzillaX-Windows.zip GodzillaX.apk SHA256SUMS --target "$GITHUB_SHA" --prerelease --title 'GodzillaX Alpha 1' --notes 'Experimental unsigned Windows and test-signed Android builds. Avoid sensitive logins.'
+        env:
+          GH_TOKEN: ${{ github.token }}
