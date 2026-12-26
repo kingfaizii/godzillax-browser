@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {address,allowed,blocked}=require('./rules')
+test('HTTPS',()=>assert.equal(address('example.com'),'https://example.com/'))
+test('search',()=>assert.equal(address('a & b'),'https://duckduckgo.com/?q=a%20%26%20b'))
+test('restriction',()=>{for(const u of ['file:///etc','javascript:alert(1)','http://example.org','https://a:b@example.org'])assert.equal(allowed(u),false)})
+test('domain boundaries',()=>{assert.ok(blocked('https://a.doubleclick.net/'));assert.ok(!blocked('https://notdoubleclick.net/'))})

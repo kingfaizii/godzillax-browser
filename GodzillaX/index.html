@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>GodzillaX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#edf4fa;font:14px 'Segoe UI',Arial,sans-serif;--mint:#75f9c4}header,form,footer,nav{display:flex;align-items:center;gap:8px}header,form,footer{padding:0 18px;height:50px;background:#101721}header{background:#090f17}b{font-size:13px;letter-spacing:3px;margin-right:24px}button,input{font:inherit;color:inherit;border:0;border-radius:10px;background:transparent;padding:9px 14px}button{cursor:pointer;color:#bdcadb}button:hover{background:#223142;color:white}.active,#lite.on{background:#163731;color:var(--mint)}#lite{margin-left:auto}form button{font-size:20px;padding:4px 9px}input{min-width:0;flex:1;background:#080f17;border:1px solid #263141;outline-color:var(--mint)}main{position:relative;height:calc(100vh - 130px);overflow:auto;text-align:center;background:radial-gradient(ellipse at 50% 96%,#267978,#123340 42%,#0b1522 78%)}article{position:relative;padding:clamp(26px,10vh,120px) 20px 0}h1{font-size:clamp(36px,6vh,68px);margin:10px 0 25px;letter-spacing:-2px}small{letter-spacing:4px;color:var(--mint);font-weight:bold}p,footer{color:#acbdcc;line-height:1.6}aside{position:absolute;right:0;top:100px;bottom:30px;width:320px;background:#131d29;padding:20px;overflow:auto}footer{height:30px;font-size:12px}span{margin-left:auto}#answer{white-space:pre-wrap;overflow-wrap:anywhere}nav{max-width:570px;margin:auto;background:#192939;border:1px solid #497073;padding:6px;border-radius:17px;box-shadow:0 12px 35px #0003}nav input{background:none;border:none;font-size:16px}#run,nav button,#resume{background:var(--mint);color:#072823;font-weight:bold}section{margin-top:18px}section button{background:#102433db;margin:3px;color:white}main svg{position:absolute;bottom:0;left:0;width:100%;height:52%}#resume{margin-top:14px}#note{overflow:hidden;white-space:nowrap;max-width:50%}
+header button{padding:8px 10px}header b{margin-right:8px}footer button{padding:3px 8px;font-size:12px;color:var(--mint)}.private header{background:#271d3e}.private .active{background:#584080;color:white}.private main{background:#201833}
+@media(max-width:1020px){header{gap:3px}header button{padding:8px 6px}header b{letter-spacing:1px}}</style>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="34" height="34">
+<rect width="34" height="34" rx="58" fill="#07100e"/>
+<path fill="#39ff74" d="M32 190L56 137 30 142 74 106 44 104 95 77 76 61 129 66 151 44 177 75 216 88 229 112 207 134 201 117 186 137 181 119 132 122 164 152 202 145 190 169 136 169 107 204 48 204 99 133Z"/>
+<path fill="#07100e" d="M119 82L168 91 151 103Z"/>
+<path fill="#41ecff" d="M151 178H172L184 191 198 178H219L196 201 219 223H197L184 211 172 223H150L173 201Z"/>
+</svg>
+<b>GodzillaX</b><button class="active">Personal</button><button>Work</button><button>Research</button><button title="In-memory browsing. Home clears private data.">Incognito</button><button title="Tor SOCKS5 · requires Tor on port 9050">Tor</button><button id="lite" title="Ask before unloading other pages to save memory" data-key="lite">◒ Lite · Off</button><button data-key="panel">✧ Local AI</button></header>
+<form><button type="button" data-key="back" title="Back">←</button><button type="button" data-key="forward" title="Forward">→</button><button type="button" data-key="reload" title="Reload">↻</button><button type="button" data-key="close" title="Close page and go home">⌂</button><input autocomplete="off" spellcheck="false" aria-label="Address" placeholder="Search or enter an HTTPS address"><button>Go</button></form>
+<main>
+<svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#baffdd"/><stop offset="1" stop-color="#2ac8ad"/></linearGradient></defs>
+<circle cx="600" cy="262" r="128" fill="url(#sun)"/>
+<path stroke="#216366" stroke-width="5" d="M470 215h260M470 231h260M470 247h260M470 263h260M470 279h260"/>
+<path fill="#20505c" d="M0 130L160 190 242 143 360 218 394 192 510 270 582 300 670 254 710 263 880 142 970 200 1200 96V360H0"/>
+<path fill="#123443" d="M0 44L104 126 139 116 250 226 316 208 500 293 625 326 790 250 860 240 1100 80 1200 135V360H0"/>
+<path fill="#0b1e2e" d="M0 117L82 144 158 222 223 219 345 293 585 350 800 301 922 249 970 251 1200 100V360H0"/>
+<path fill="#08121e" d="M0 217L170 272 234 308 430 348 770 360 984 298 1200 198V360H0"/></svg>
+<article><small>PERSONAL SPACE</small><h1>Explore the web</h1>
+<p hidden id="torinfo">Local Tor required · 127.0.0.1:9050 · JavaScript off<br>Checks check.torproject.org before opening a typed address.</p><nav><input autocomplete="off" spellcheck="false" id="search" autofocus placeholder="Search DuckDuckGo or type a URL"><button id="find">Search →</button></nav>
+<button hidden id="resume" data-key="resume">Resume page</button>
+<section><button>Google</button><button>YouTube</button><button>GitHub</button><button>Wikipedia</button></section><p style="color:#fff;text-shadow:0 1px 5px black">Created by Faizan Siddiqui · <button id="creator" style="color:#75f9bc;background:#07100e">@king.faiziii</button></p></article></main>
+<aside hidden><h2>Local AI</h2><p>Send up to 4,000 characters to local Ollama. Avoid sensitive pages. AI can use substantial RAM on 4 GB PCs.</p><button id="run" data-key="summary">Summarize in Hindi</button><p id="answer"></p></aside>
+<footer><button data-key="lean" title="Skip new image, media and font requests across all spaces. Reload to refresh.">Text mode · Off</button> HTTPS only · <label>0 blocked</label><span id="note"></span><span></span><button data-key="vpn" title="Connect or disconnect a saved Windows VPN">VPN ↗</button><button data-key="settings">VPN setup</button></footer>
+<script src="ui.js"></script>

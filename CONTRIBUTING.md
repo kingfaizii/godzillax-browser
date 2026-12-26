@@ -1,0 +1,1 @@
+Use a feature branch. Run the desktop tests and document target devices and limitations for mobile changes. Include reproduction steps with synthetic data. Keep signing keys and credentials out of commits.
