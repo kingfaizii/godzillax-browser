@@ -1,9 +1,6 @@
 name: Publish alpha
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/alpha.yml']
 permissions:
   contents: write
 jobs:
@@ -14,7 +11,7 @@ jobs:
       - run: |
           set -eu
           node --test GodzillaX/rules.test.js
-          grep 'website/GodzillaX.apk' SHA256SUMS | sha256sum -c -
+          grep "GodzillaX.apk" SHA256SUMS | (cd website && sha256sum -c -)
           curl -fsSL https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
           echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c -
           mkdir -p out/GodzillaX/resources/app
